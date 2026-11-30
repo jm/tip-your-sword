@@ -1,0 +1,424 @@
+/* Tip Your Sword */
+
+:root {
+  /* Palette: "Piste" */
+  --bg: #F1F4F2;
+  --surface: #FFFFFF;
+  --surface-half: rgba(255, 255, 255, 0.55);
+  --ink: #0E1411;
+  --muted: #526059;
+  --line: #D8E0DB;
+  --track: #E1E8E4;
+  --accent: #0B7A47;
+  --footer-muted: #A4B1AA;
+  --pad: 32px;
+  /* Side padding that keeps content in a centered 1160px column, so
+     full-width blocks need no inner wrapper. 100% is the page width. */
+  --gutter: max(var(--pad), (100% - 1160px) / 2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 Inter, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+
+h1, h2, h3, h4 {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h3 { font-size: 22px; }
+
+b, strong { font-weight: 600; }
+
+a { color: var(--accent); }
+a:hover { color: var(--ink); }
+
+.accent { color: var(--accent); }
+.muted { color: var(--muted); }
+
+.label {
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn-solid, .btn-solid:hover { background: var(--accent); color: #FFFFFF; }
+.btn-outline, .btn-outline:hover { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-light, .btn-light:hover { background: var(--bg); color: var(--ink); }
+
+/* Hero. The top padding is 80px plus the design's intentional
+   empty spacer above the headline (32px tall, 18px below it). */
+
+.hero { padding: 130px var(--gutter) 64px; }
+
+h1 {
+  margin-bottom: 28px;
+  font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin-bottom: 36px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.actions .btn { padding: 14px 26px; font-size: 18px; }
+
+/* Tabs. Only shown when JS is running; without it the panels stack. */
+
+.tabs { display: none; }
+
+.js .tabs {
+  display: flex;
+  margin: 32px var(--gutter) 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 32px;
+}
+
+.tabs button {
+  flex: 1;
+  min-height: 44px;
+  padding: 20px 12px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 clamp(13px, 3.8vw, 22px)/1.1 'Inter Tight', sans-serif;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+
+.tabs [aria-selected="true"] {
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: inset 0 -4px 0 var(--accent);
+}
+
+/* Panels */
+
+[role="tabpanel"] { padding: 56px var(--gutter) 96px; }
+
+/* A link straight to #making etc. lands with the tab bar in view:
+   32px of space plus the tab bar's height. */
+.js [role="tabpanel"] { scroll-margin-top: 93px; }
+
+h2 {
+  margin: 0 auto 20px;
+  font-size: clamp(30px, 3.8vw, 46px);
+  line-height: 1.05;
+  text-align: center;
+}
+#reason h2 { max-width: 16em; }
+
+.intro {
+  max-width: 36em;
+  margin: 0 auto 48px;
+  font-size: 18px;
+  text-align: center;
+}
+#making .intro { max-width: 34em; }
+#remedies .intro { margin-bottom: 24px; }
+
+.title { margin: 64px 0 6px; font-size: 26px; }
+.title + .muted { margin-bottom: 20px; }
+
+.row { display: flex; flex-wrap: wrap; gap: 40px; }
+.row > * { min-width: 0; }
+
+/* The reason */
+
+.comfort { flex: 1 1 420px; }
+.media { flex: 1 1 340px; align-self: flex-start; aspect-ratio: 16 / 9; border-radius: 16px; }
+.media img, .media video, .media iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; border-radius: inherit; }
+.video { max-width: 760px; margin: 0 auto 56px; }
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--surface-half);
+  border: 1.5px dashed var(--muted);
+  color: var(--muted);
+}
+
+.chart { flex: 3 1 540px; padding: 28px; }
+.chart figcaption {
+  margin-bottom: 4px;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.chart .muted { margin-bottom: 22px; font-size: 16px; }
+
+.bars { display: grid; gap: 16px; padding: 0; list-style: none; }
+.bars li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
+.bar {
+  grid-column: 1 / -1;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ink) var(--w), var(--track) 0);
+}
+.best .bar { background: var(--accent); }
+
+.source { margin-top: 22px; color: var(--muted); font-size: 14px; font-style: italic; text-align: right; }
+
+.size { flex: 2 1 340px; padding: 28px; }
+.size h4 { margin-bottom: 12px; font-size: 20px; }
+
+.title-lg { margin: 72px 0 20px; font-size: 30px; }
+.faq {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  column-gap: 56px;
+}
+.faq div { padding: 24px 0; border-top: 1px solid var(--line); }
+.faq h4 { margin-bottom: 8px; font-size: 20px; line-height: 1.25; }
+
+/* The making */
+
+.row-tip { gap: 32px; margin-bottom: 56px; }
+
+.diagram { flex: 3 1 460px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram figcaption {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 20px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.measure {
+  flex: 2 1 340px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--surface-half);
+}
+.measure .label { margin-bottom: 10px; }
+.measure > p:not(.label) { color: var(--muted); }
+/* The spec list sits at the bottom of the card, lined up with the diagram's key. */
+.measure h3 { margin: auto 0 8px; padding-top: 24px; font-size: 22px; }
+.measure dl { display: grid; grid-template-columns: max-content 1fr; }
+.measure dt, .measure dd { padding: 9px 0; border-top: 1px solid var(--line); }
+.measure dt { padding-right: 20px; color: var(--muted); }
+.measure dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.row-build { gap: 48px; align-items: flex-start; }
+
+.parts { flex: 1 1 280px; }
+.parts h3 { margin-bottom: 16px; }
+.parts ul { display: grid; gap: 14px; padding: 0; list-style: none; }
+.parts li { color: var(--muted); font-size: 16px; line-height: 1.5; }
+.parts li strong { color: var(--ink); font-size: 17px; }
+.parts .label { margin: 20px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+.cols ul, .fallbacks ul { display: grid; gap: 8px; padding-left: 20px; }
+
+.steps { flex: 2 1 560px; padding: 0; list-style: none; counter-reset: step; }
+.steps li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  column-gap: 10px;
+  align-items: baseline;
+  margin-bottom: 22px;
+  break-inside: avoid;
+  counter-increment: step;
+}
+/* The number shares the title's row so their baselines line up. */
+.steps li > * { grid-column: 2; }
+.steps li::before {
+  content: counter(step) ".";
+  color: var(--accent);
+  font: 700 22px/1 'Inter Tight', sans-serif;
+  letter-spacing: -0.02em;
+}
+.steps h3 { margin-bottom: 2px; font-size: 18px; }
+
+.weapons { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.weapons li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.weapons h4 { flex: 0 0 260px; font-size: 19px; }
+.weapons p { flex: 1 1 420px; min-width: 0; }
+
+/* Two columns at 2:1. Equal ratios for basis and grow keep it exactly
+   2/3 and 1/3 until they wrap. */
+.cols { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 56px; }
+.cols > div { flex: 1 1 300px; min-width: 0; padding-top: 18px; border-top: 2px solid var(--ink); }
+.cols h3 { margin-bottom: 8px; }
+.cols > .mistakes { flex: 2 1 600px; }
+.cols .checks { gap: 10px; padding: 0; list-style: none; font-size: 18px; }
+.cols .maintenance { border-top-color: var(--accent); }
+.maintenance h3 { color: var(--accent); }
+.comfort p + p, .size p + p, .skip p + p, .sources p + p,
+.regions p:not(.amazon) + p { margin-top: 12px; }
+
+/* Other remedies */
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.pills li {
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 16px;
+}
+.regions .card { padding: 20px; }
+.regions h4 { margin-bottom: 6px; font-size: 18px; }
+.regions p { font-size: 16px; }
+.amazon { margin-bottom: 10px; padding: 12px 0; line-height: 1.2; text-align: center; }
+.amazon > a { display: inline-block; padding: 6px 0 2px; }
+.amazon img { display: block; width: 100px; height: auto; }
+.amazon small { display: block; color: var(--muted); font-size: 13px; }
+
+.table-scroll { overflow-x: auto; }
+table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  border-block: 2px solid var(--ink);
+  font-size: 18px;
+}
+th {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+td { padding: 14px; }
+tbody tr { border-bottom: 1px solid var(--line); }
+tbody tr:last-child { border-bottom: 0; }
+th:first-child { width: 44px; }
+th:nth-child(3) { width: 120px; } /* Cost */
+th:first-child, td:first-child { padding-left: 0; }
+td:first-child {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+td small { font-size: 16px; }
+
+.fallbacks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.fallbacks > div { padding: 24px; }
+.fallbacks h3 { margin-bottom: 12px; }
+.skip { border-color: var(--accent); }
+
+/* Footer */
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 64px var(--gutter);
+  background: var(--ink);
+  color: var(--bg);
+}
+footer a, footer a:hover { color: var(--bg); }
+footer h2 { margin: 0 0 10px; font-size: 28px; line-height: inherit; text-align: left; }
+
+.cta { flex: 1 1 420px; min-width: 0; }
+.cta p { max-width: 32em; margin-bottom: 20px; color: var(--footer-muted); }
+
+.sources { flex: 1 1 320px; min-width: 0; color: var(--footer-muted); }
+.sources .label { margin-bottom: 10px; color: var(--bg); }
+.sources ul { display: grid; gap: 6px; margin-bottom: 20px; padding-left: 18px; }
+.small { font-size: 15px; }
+
+/* Phones */
+
+@media (max-width: 599px) {
+  :root { --pad: 20px; }
+
+  .tabs button { padding-inline: 4px; }
+
+  /* Each tip measurement's label sits above its value. */
+  .measure dl { grid-template-columns: 1fr; }
+  .measure dt { padding-bottom: 0; }
+  .measure dd { padding-top: 2px; border-top: 0; }
+}
+
+/* Print: all three panels, no buttons or tab bar. */
+
+@media print {
+  .js .tabs, .btn { display: none; }
+  [role="tabpanel"] { display: block; }
+  .steps, .card { break-inside: avoid; }
+  .bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  footer { background: none; color: var(--ink); }
+  footer a, .cta p, .sources, .sources .label { color: var(--ink); }
+}
