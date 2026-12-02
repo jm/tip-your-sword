@@ -28,7 +28,7 @@ body {
   font: 17px/1.6 Inter, system-ui, sans-serif;
 }
 
-h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 
 h1, h2, h3, h4 {
   font-family: 'Inter Tight', sans-serif;
@@ -182,30 +182,31 @@ h2 {
   color: var(--muted);
 }
 
-.chart { flex: 3 1 540px; padding: 28px; }
-.chart figcaption {
-  margin-bottom: 4px;
-  font-family: 'Inter Tight', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+/* Centered top to bottom, since the row stretches it to the height of "Why size matters". */
+.quote { flex: 1 1 400px; display: flex; flex-direction: column; justify-content: center; padding: 36px; }
+/* isolation keeps the big quote mark behind the text but in front of the card. */
+.quote blockquote {
+  position: relative;
+  isolation: isolate;
+  font: 600 clamp(21px, 2.3vw, 27px)/1.5 'Inter Tight', sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
 }
-.chart .muted { margin-bottom: 22px; font-size: 16px; }
-
-.bars { display: grid; gap: 16px; padding: 0; list-style: none; }
-.bars li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
-.bar {
-  grid-column: 1 / -1;
-  height: 12px;
-  margin-top: 4px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--ink) var(--w), var(--track) 0);
+/* Georgia for the mark because its quotes are curly; Inter's are straight. */
+.quote blockquote::before {
+  content: "\201C";
+  position: absolute;
+  z-index: -1;
+  top: -0.14em;
+  left: -0.04em;
+  color: var(--accent);
+  opacity: 0.14;
+  font: 700 320px/1 Georgia, 'Times New Roman', serif;
 }
-.best .bar { background: var(--accent); }
 
 .source { margin-top: 22px; color: var(--muted); font-size: 14px; font-style: italic; text-align: right; }
 
-.size { flex: 2 1 340px; padding: 28px; }
+.size { flex: 1 1 400px; padding: 28px; }
 .size h4 { margin-bottom: 12px; font-size: 20px; }
 
 .title-lg { margin: 72px 0 20px; font-size: 30px; }
@@ -418,7 +419,6 @@ footer h2 { margin: 0 0 10px; font-size: 28px; line-height: inherit; text-align:
   .js .tabs, .btn { display: none; }
   [role="tabpanel"] { display: block; }
   .steps, .card { break-inside: avoid; }
-  .bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   footer { background: none; color: var(--ink); }
   footer a, .cta p, .sources, .sources .label { color: var(--ink); }
 }
